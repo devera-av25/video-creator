@@ -1,0 +1,189 @@
+{
+  "defaults": {
+    "aspect_ratio": "9:16",
+    "duration_seconds": 8,
+    "number_of_videos": 1,
+    "person_generation": "allow_all",
+    "generate_audio": true,
+    "resolution": "1080p",
+    "seed": 0
+  },
+  "video_reels": [
+    {
+      "id": "reel1-scene-001",
+      "narration": "Isang simpleng emergency ang sisira sa buong Maynila, at si Mika ang unang makakakita ng babala.",
+      "narration_style": "Serious Filipino female voice-over, tense, cinematic, documentary-like delivery.",
+      "audio_direction": "Hospital alarm, hurried footsteps, distant coughing, low cinematic bass swell.",
+      "shot_direction": "Slow push-in toward Mika as the panic escalates. Keep narration off-screen, not spoken by characters.",
+      "negative_prompt": "blurry, low quality, distorted anatomy, excessive gore, graphic wounds, dismemberment, text, watermark",
+      "references": [
+        {
+          "name": "hospital-emergency-room",
+          "local_path": "references/scenes/hospital-emergency-room.png",
+          "remote_url": "https://example.com/references/hospital-emergency-room.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Reel 1 - Unang Kagat. Inside a crowded public hospital emergency room in Manila at night. Red emergency lights flash, nurses and patients rush in panic, medical carts are knocked over, papers scattered across the wet floor. Mika Reyes stands in the foreground wearing her dirty white nurse jacket, dark gray shirt, black cargo pants, and red medical backpack. She looks exhausted but alert as a feverish patient convulses on a hospital bed in the background. Cinematic realistic Filipino zombie outbreak, tense, non-graphic."
+    },
+    {
+      "id": "reel1-scene-002",
+      "narration": "Isang kagat lang, nagbago na ang lahat, habang ang takot ay kumalat sa buong emergency room.",
+      "narration_style": "Serious Filipino female voice-over, urgent, fearful, cinematic.",
+      "audio_direction": "Sudden scream, falling metal tray, hospital alarm louder, low bass hit.",
+      "shot_direction": "Quick whip-pan from patient bed to Mika's reaction.",
+      "negative_prompt": "graphic bite wound, excessive gore, dismemberment, child injury, text, watermark, cartoon, anime",
+      "references": [
+        {
+          "name": "hospital-emergency-room",
+          "local_path": "references/scenes/hospital-emergency-room.png",
+          "remote_url": "https://example.com/references/hospital-emergency-room.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Same Manila hospital emergency room, continuing the outbreak. The feverish patient suddenly lunges toward a nurse in the background, partly hidden by rushing staff, smoke, and motion blur. Mika Reyes turns sharply toward the chaos, shocked but already ready to run. Red alarms flash across her face. Frightening but non-graphic, no visible graphic injury."
+    },
+    {
+      "id": "reel1-scene-003",
+      "narration": "Sa isip ni Mika, iisa lang ang mahalaga: hanapin si Lira bago mahuli ang lahat.",
+      "narration_style": "Serious Filipino female voice-over, emotional but controlled.",
+      "audio_direction": "Running footsteps, hospital alarm, distant screams, heartbeat.",
+      "shot_direction": "Shaky tracking shot following Mika down the corridor.",
+      "negative_prompt": "graphic injury, excessive gore, distorted anatomy, text, watermark, cartoon, anime",
+      "references": [
+        {
+          "name": "hospital-hallway",
+          "local_path": "references/scenes/hospital-hallway.png",
+          "remote_url": "https://example.com/references/hospital-hallway.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Manila hospital corridor during the first outbreak. Mika Reyes runs through a narrow hallway under flashing red emergency lights. Nurses and patients flee behind her. A wheelchair is overturned, smoke leaks from the ceiling, and papers fly through the corridor. Mika grips her phone tightly, terrified but determined."
+    },
+    {
+      "id": "reel1-scene-004",
+      "narration": "Sa labas, bumabagsak na ang lungsod, at bawat kalsada ay may sariling sigaw ng takot.",
+      "narration_style": "Serious Filipino female voice-over, cinematic, tense, urgent.",
+      "audio_direction": "Sirens, rain, crowd panic, distant crash, low cinematic drone.",
+      "shot_direction": "Wide shot of city chaos, then push toward Mika.",
+      "negative_prompt": "graphic gore, dismemberment, child injury, cartoon, anime, text, watermark",
+      "references": [
+        {
+          "name": "manila-hospital-street",
+          "local_path": "references/scenes/manila-hospital-street.png",
+          "remote_url": "https://example.com/references/manila-hospital-street.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Outside the Manila hospital at night. Ambulances are abandoned with flashing lights, cars are stuck in traffic, people run in panic, rain falls on the street, and smoke rises behind buildings. Mika Reyes bursts through the hospital doors and scans the street, desperate to find a way to reach Lira."
+    },
+    {
+      "id": "reel1-scene-005",
+      "narration": "Tinawagan niya si Lira nang paulit-ulit, pero bawat ring ay lalo lang nagpalalim ng kaba.",
+      "narration_style": "Serious Filipino female voice-over, anxious, intimate, tense.",
+      "audio_direction": "Phone ringing tone, rain, breathless running, distant sirens.",
+      "shot_direction": "Close-up on Mika's worried face lit by phone glow.",
+      "negative_prompt": "readable phone text, graphic violence, excessive gore, child injury, text, watermark",
+      "references": [
+        {
+          "name": "rainy-manila-street",
+          "local_path": "references/scenes/rainy-manila-street.png",
+          "remote_url": "https://example.com/references/rainy-manila-street.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Rainy Manila street at night. Mika Reyes runs past stalled cars and abandoned jeepneys while checking her phone. The phone glow lights her anxious face, but no readable text appears. Distant infected silhouettes move through smoke far behind her. She keeps running toward Lira's school."
+    },
+    {
+      "id": "reel1-scene-006",
+      "narration": "Nasa paaralan pa ang kapatid niya, mag-isa sa lugar na unti-unti nang nilalamon ng dilim.",
+      "narration_style": "Serious Filipino female voice-over, tense, emotional, restrained.",
+      "audio_direction": "Rain, distant school bell glitch, wind through metal gate.",
+      "shot_direction": "Slow push through the half-open school gate behind Mika.",
+      "negative_prompt": "child injury, child attacked, graphic violence, excessive gore, text, watermark",
+      "references": [
+        {
+          "name": "manila-school-gate",
+          "local_path": "references/scenes/manila-school-gate.png",
+          "remote_url": "https://example.com/references/manila-school-gate.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Outside a Manila school gate at night during the outbreak. The gate is half-open, rain falls heavily, bags and notebooks are scattered near the entrance. Mika Reyes arrives breathless, soaked, and terrified. The school hallway beyond the gate is dark with flickering lights."
+    },
+    {
+      "id": "reel1-scene-007",
+      "narration": "Bawat classroom ay may takot na naghihintay, at bawat hakbang ni Mika ay pasugal.",
+      "narration_style": "Serious Filipino female voice-over, quiet, suspenseful, cinematic.",
+      "audio_direction": "Flickering light buzz, distant thumps, careful footsteps.",
+      "shot_direction": "Slow forward tracking shot down the hallway.",
+      "negative_prompt": "graphic violence, excessive gore, distorted anatomy, text, watermark, cartoon, anime",
+      "references": [
+        {
+          "name": "school-hallway",
+          "local_path": "references/scenes/school-hallway.png",
+          "remote_url": "https://example.com/references/school-hallway.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Inside a dark Manila school hallway. Lockers are dented, classroom doors are half-open, notebooks and school bags lie on the floor. Flickering fluorescent lights create long shadows. Mika Reyes moves cautiously through the hallway, one hand on her red medical backpack strap, listening for Lira."
+    },
+    {
+      "id": "reel1-scene-008",
+      "narration": "Nahanap niya si Lira, pero sa dulo ng hallway, may panganib na papalapit sa kanila.",
+      "narration_style": "Serious Filipino female voice-over, emotional then ominous.",
+      "audio_direction": "Soft sobbing, distant groans, rising drone.",
+      "shot_direction": "Close-up on Mika and Lira, then rack focus to shadows behind them.",
+      "negative_prompt": "child injury, child attacked, graphic violence, excessive gore, text, watermark",
+      "references": [
+        {
+          "name": "school-hallway",
+          "local_path": "references/scenes/school-hallway.png",
+          "remote_url": "https://example.com/references/school-hallway.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": [
+          "reel-001"
+        ]
+      },
+      "visual_subject": "Same dark Manila school hallway. Lira Reyes hides near a classroom doorway, wearing her oversized yellow hoodie, denim shorts over leggings, and small school backpack. Mika Reyes kneels in front of her and reaches out with relief. At the far end of the hallway, infected silhouettes appear under flickering lights, distant and partly obscured. Tense but non-graphic."
+    }
+  ]
+}

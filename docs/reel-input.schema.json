@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/agentic-video-generator/reel-input.schema.json",
+  "title": "Agentic Video Generator Reel Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["video_reels"],
+  "properties": {
+    "defaults": {
+      "$ref": "#/$defs/reelDefaults"
+    },
+    "video_reels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/videoReel"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kebabId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "anyOf": [
+        {
+          "required": ["local_path"]
+        },
+        {
+          "required": ["remote_url"]
+        }
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "local_path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "remote_url": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mime_type": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "imageGeneration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/kebabId"
+        },
+        "prompt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "negative_prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "number_of_images": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "aspect_ratio": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "9:16"
+        },
+        "person_generation": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "allow_all"
+        },
+        "safety_filter_level": {
+          "type": ["string", "null"]
+        },
+        "add_watermark": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "reelDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "negative_prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "aspect_ratio": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "9:16"
+        },
+        "number_of_videos": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "person_generation": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "allow_all"
+        },
+        "generate_audio": {
+          "type": "boolean",
+          "default": true
+        },
+        "resolution": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "1080p"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0
+        },
+        "continuity_mode": {
+          "enum": ["scene", "reset", "continue"],
+          "default": "scene"
+        },
+        "veo_model": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Optional default Veo model id used for every reel unless overridden per reel. Falls back to the VEO_MODEL environment variable when omitted."
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Optional default metadata merged into each reel's metadata. Useful keys include voice_over_language, tts_style_preset, tts_speaking_rate, tts_pitch, tts_volume_gain_db, tts_ssml, tts_input_mode, and tts_effects_profile_id.",
+          "default": {}
+        }
+      }
+    },
+    "videoReel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "anyOf": [
+        {
+          "required": ["prompt"],
+          "properties": {
+            "prompt": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        {
+          "required": ["visual_subject"],
+          "properties": {
+            "visual_subject": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "visual_subject": {
+          "type": "string",
+          "default": ""
+        },
+        "reel_text": {
+          "type": "string",
+          "default": ""
+        },
+        "topic": {
+          "type": "string",
+          "default": ""
+        },
+        "hook_text": {
+          "type": "string",
+          "default": ""
+        },
+        "cta": {
+          "type": "string",
+          "default": ""
+        },
+        "narration": {
+          "type": "string",
+          "default": ""
+        },
+        "narration_style": {
+          "type": "string",
+          "default": ""
+        },
+        "audio_direction": {
+          "type": "string",
+          "default": ""
+        },
+        "shot_direction": {
+          "type": "string",
+          "default": ""
+        },
+        "negative_prompt": {
+          "type": "string",
+          "default": ""
+        },
+        "aspect_ratio": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "9:16"
+        },
+        "number_of_videos": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "person_generation": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "allow_all"
+        },
+        "generate_audio": {
+          "type": "boolean",
+          "default": true
+        },
+        "resolution": {
+          "$ref": "#/$defs/nonEmptyString",
+          "default": "1080p"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0
+        },
+        "continuity_mode": {
+          "enum": ["scene", "reset", "continue"],
+          "default": "scene"
+        },
+        "veo_model": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Optional Veo model id override for this reel (e.g. a higher-quality model for intro/outro scenes). Falls back to the defaults.veo_model value or the VEO_MODEL environment variable when omitted."
+        },
+        "references": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "image_generations": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/imageGeneration"
+          }
+        },
+        "generated_reference_images": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/imageGeneration"
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Reel metadata. Supports voice_over_language and narration controls such as tts_style_preset, tts_speaking_rate, tts_pitch, tts_volume_gain_db, tts_ssml, tts_input_mode, and tts_effects_profile_id.",
+          "default": {}
+        }
+      }
+    }
+  }
+}

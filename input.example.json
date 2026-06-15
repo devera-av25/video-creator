@@ -1,0 +1,48 @@
+{
+  "defaults": {
+    "aspect_ratio": "9:16",
+    "duration_seconds": 8,
+    "number_of_videos": 1,
+    "person_generation": "allow_all",
+    "generate_audio": true,
+    "resolution": "1080p",
+    "seed": 0,
+    "continuity_mode": "reset",
+    "metadata": {
+      "narration_source": "video",
+      "voice_over_language": "fil-PH",
+      "tts_style_preset": "dramatic",
+      "tts_speaking_rate": 0.96,
+      "tts_pitch": -0.6,
+      "tts_volume_gain_db": 0.5
+    }
+  },
+  "video_reels": [
+    {
+      "id": "scene-001",
+      "narration": "Nagsimula ang lahat sa isang simpleng emergency. Isang pasyente ang dinala sa ospital. Mataas ang lagnat. Nanginginig. Hindi makapagsalita.",
+      "narration_style": "Serious Filipino female voice-over, tense, cinematic, documentary-like delivery.",
+      "audio_direction": "Hospital alarm, running footsteps, distant screams, low cinematic bass swell.",
+      "shot_direction": "Slow push-in toward Mika as the panic escalates. Keep narration off-screen, not spoken by characters.",
+      "negative_prompt": "blurry, low quality, distorted anatomy",
+      "continuity_mode": "reset",
+      "references": [
+        {
+          "name": "hospital-hallway",
+          "local_path": "references/scenes/hospital-hallway.png",
+          "remote_url": "https://example.com/references/hospital-hallway.png"
+        }
+      ],
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tts_style_preset": "urgent",
+        "tts_speaking_rate": 1.06,
+        "tts_pitch": 0.8,
+        "tags": [
+          "hospital-outbreak"
+        ]
+      },
+      "visual_subject": "Scene 1 - Unang Kagat. Emergency room panic, cinematic realism, escalating tension. Emergency room chaos, flashing alarms, patients and staff running, high urgency."
+    }
+  ]
+}

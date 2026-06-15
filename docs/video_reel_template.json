@@ -1,0 +1,56 @@
+{
+  "defaults": {
+    "aspect_ratio": "9:16",
+    "duration_seconds": 8,
+    "number_of_videos": 1,
+    "person_generation": "allow_adult",
+    "generate_audio": true,
+    "resolution": "1080p",
+    "seed": 0,
+    "continuity_mode": "scene",
+    "metadata": {
+      "narration_source": "video",
+      "voice_over_language": "fil-PH",
+      "tts_style_preset": "energetic",
+      "tts_speaking_rate": 1.05,
+      "tts_pitch": 0.0,
+      "tts_volume_gain_db": 0.0
+    }
+  },
+  "video_reels": [
+    {
+      "id": "reel-001",
+      "topic": "animals",
+      "reel_text": "Octopuses have three hearts, and two of them stop beating when the octopus swims.",
+      "hook_text": "Did you know? 🐙",
+      "cta": "Follow for more reels!",
+      "visual_subject": "A close-up cinematic shot of an octopus gliding through a coral reef, tentacles rippling, bioluminescent particles drifting in the water. Vivid blues and purples, ultra-detailed, realistic underwater lighting.",
+      "narration": "Alam mo ba? Ang octopus, may tatlong puso! At dalawa sa mga ito, tumitigil pagdating ng oras na lumangoy ito.",
+      "narration_style": "Upbeat Filipino female voice-over, curious, energetic, fast-paced.",
+      "audio_direction": "Light ambient underwater hum, subtle whoosh as the octopus moves, upbeat background music sting.",
+      "shot_direction": "Slow push-in on the octopus, then a quick cut to a simple animated diagram showing three hearts pulsing, two fading out as the octopus swims away.",
+      "negative_prompt": "blurry, distorted anatomy, text artifacts, watermark, low quality, cartoon, anime",
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": ["animals", "ocean", "biology"]
+      }
+    },
+    {
+      "id": "reel-002",
+      "topic": "history",
+      "reel_text": "Honey never spoils if stored properly — archaeologists have found edible honey in ancient Egyptian tombs.",
+      "hook_text": "This is wild 🍯",
+      "cta": "Like and share if this surprised you!",
+      "visual_subject": "A golden jar of honey glowing under warm light, slow drip of honey in super slow motion, ancient Egyptian artifacts subtly visible in the background, dust particles floating in sunbeams.",
+      "narration": "Hindi nabubulok ang honey kung tama ang pag-iimbak. May nahukay pa ngang honey sa mga sinaunang Egyptian tombs, edible pa rin!",
+      "narration_style": "Upbeat Filipino female voice-over, amazed, warm tone, moderate pace.",
+      "audio_direction": "Soft ambient music, gentle drip sound effect, subtle mystical chime for the historical reveal.",
+      "shot_direction": "Macro shot of honey dripping in slow motion, then transition to a wide shot of an ancient tomb interior with golden light streaming in.",
+      "negative_prompt": "blurry, distorted anatomy, text artifacts, watermark, low quality, cartoon, anime",
+      "metadata": {
+        "voice_over_language": "fil-PH",
+        "tags": ["history", "food", "science"]
+      }
+    }
+  ]
+}

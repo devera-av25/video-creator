@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+inputs/
+outputs/
+.DS_Store
+*.csv
+.ipynb_checkpoints/
+*.xlsx

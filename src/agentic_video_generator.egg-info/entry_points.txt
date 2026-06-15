@@ -1,0 +1,2 @@
+[console_scripts]
+video-agent = agentic_video_generator.cli:main
