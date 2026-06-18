@@ -1,6 +1,7 @@
 # Agentic Video Generator
 
 Production-oriented batch pipeline for generating Vertex AI video reels from `input.json`, with resumable state, structured reel prompts, scene continuity, and reference-image fallback and caching.
+It also supports an OpenRouter-backed queue workflow that converts workbook topics into production-ready `reel_0.json` artifacts.
 
 ## What It Does
 
@@ -50,9 +51,12 @@ Required environment variables:
 - `POLL_INTERVAL_SECONDS`
 - `HTTP_TIMEOUT_SECONDS`
 - `DEFAULT_OUTPUT_DIR`
+- `OPENROUTER_API_KEY` for queue-based reel JSON generation
+- `OPENROUTER_MODEL` for the selected OpenRouter chat model
 
 You also need valid Google Cloud auth, typically through `GOOGLE_APPLICATION_CREDENTIALS` or an authenticated local environment.
 If you want deterministic narration mixed onto the generated clips, you also need a local `ffmpeg` binary available on `PATH` or configured through `FFMPEG_BINARY`.
+Queue-only generation can run without Google Cloud credentials when you use the `queue-generate` command.
 
 ## Input Contract
 
@@ -184,6 +188,68 @@ Shortcuts:
 make test
 make validate-example
 make run-example
+```
+
+## Workflow
+
+There are two separate steps in the overall workflow:
+
+1. Generate a reel JSON spec
+2. Run the video generator against that JSON spec
+
+### 1. Generate Reel JSON From OpenRouter Queue
+
+Use this when you want the app to read `topics.xlsx`, claim the next topic from `TO PROCESS`, and create a production-ready `reel_0.json`.
+
+Command:
+
+```bash
+.venv/bin/python -m agentic_video_generator queue-generate \
+  --workbook topics.xlsx \
+  --template docs/scene_generation_prompt_template.md \
+  --output-root inputs
+```
+
+Queue workflow rules:
+
+- Reads sheet `TO PROCESS`
+- Selects the first row whose `Status` is not `Done` and not `on-going`
+- Marks the row `on-going` before the OpenRouter request
+- Writes `inputs/<series_slug>/<id>-<topic-slug>/reel_0.json`
+- Marks the workbook row `Done` on success or `Failed` with the error in `Remark`
+
+Example outputs:
+
+- `inputs/weird_pets/23-tiny-exotic-pets/reel_0.json`
+- `inputs/earth_weird/81-weird-weather/reel_0.json`
+
+If you only want to generate prompt JSON for one topic manually, you can also skip `queue-generate` and create or edit a reel file directly using [input.example.json](/Users/arieldeveramb/personal-workspace/video-creator/input.example.json) or an existing file under `inputs/`.
+
+### 2. Generate Videos From Reel JSON
+
+Once you already have a reel JSON file, run the Vertex/Veo video generator:
+
+```bash
+.venv/bin/python -m agentic_video_generator run \
+  --input inputs/weird_pets/23-tiny-exotic-pets/reel_0.json \
+  --output-dir outputs/weird-pets-23
+```
+
+You can do the same for any generated reel file, for example:
+
+```bash
+.venv/bin/python -m agentic_video_generator run \
+  --input inputs/earth_weird/81-weird-weather/reel_0.json \
+  --output-dir outputs/earth-weird-81
+```
+
+### 3. Optional Validation Before Video Generation
+
+If you want to confirm that a reel JSON file is valid before sending it to Veo:
+
+```bash
+.venv/bin/python -m agentic_video_generator validate \
+  --input inputs/weird_pets/23-tiny-exotic-pets/reel_0.json
 ```
 
 ## Output Layout

@@ -7,6 +7,7 @@ Description-Content-Type: text/markdown
 Requires-Dist: google-cloud-aiplatform>=1.71.0
 Requires-Dist: google-cloud-texttospeech>=2.16.3
 Requires-Dist: google-genai>=1.25.0
+Requires-Dist: openpyxl>=3.1.5
 Requires-Dist: Pillow>=10.4.0
 Requires-Dist: python-dotenv>=1.0.1
 Provides-Extra: dev
@@ -15,6 +16,7 @@ Requires-Dist: pytest>=8.2.0; extra == "dev"
 # Agentic Video Generator
 
 Production-oriented batch pipeline for generating Vertex AI video reels from `input.json`, with resumable state, structured reel prompts, scene continuity, and reference-image fallback and caching.
+It also supports an OpenRouter-backed queue workflow that converts workbook topics into production-ready `reel_0.json` artifacts.
 
 ## What It Does
 
@@ -55,6 +57,7 @@ Required environment variables:
 - `GOOGLE_CLOUD_PROJECT`
 - `GOOGLE_CLOUD_LOCATION`
 - `VEO_MODEL`
+- `VEO_REFERENCE_IMAGE_MODEL` model used when a scene includes reference images, defaulting to `veo-3.1-generate-001`
 - `IMAGEN_MODEL`
 - `TTS_VOICE_NAME` for the shared narrator voice, for example `fil-ph-Neural2-A`
 - `TTS_LANGUAGE_CODE` defaulting to `fil-PH`
@@ -63,9 +66,12 @@ Required environment variables:
 - `POLL_INTERVAL_SECONDS`
 - `HTTP_TIMEOUT_SECONDS`
 - `DEFAULT_OUTPUT_DIR`
+- `OPENROUTER_API_KEY` for queue-based reel JSON generation
+- `OPENROUTER_MODEL` for the selected OpenRouter chat model
 
 You also need valid Google Cloud auth, typically through `GOOGLE_APPLICATION_CREDENTIALS` or an authenticated local environment.
 If you want deterministic narration mixed onto the generated clips, you also need a local `ffmpeg` binary available on `PATH` or configured through `FFMPEG_BINARY`.
+Queue-only generation can run without Google Cloud credentials when you use the `queue-generate` command.
 
 ## Input Contract
 
@@ -198,6 +204,24 @@ make test
 make validate-example
 make run-example
 ```
+
+Generate the next topic from the workbook queue:
+
+```bash
+.venv/bin/python -m agentic_video_generator queue-generate \
+  --workbook topics.xlsx \
+  --template docs/scene_generation_prompt_template.md \
+  --output-root inputs/generated
+```
+
+Queue workflow rules:
+
+- Reads sheet `TO PROCESS`
+- Selects the first row whose `Status` is not `Done` and not `on-going`
+- Marks the row `on-going` before the OpenRouter request
+- Writes `inputs/generated/<id>-<topic-slug>/reel_0.json`
+- Stores the raw model reply beside the JSON as `openrouter_response.txt`
+- Marks the workbook row `Done` on success or `Failed` with the error in `Remark`
 
 ## Output Layout
 
