@@ -20,3 +20,16 @@ def test_app_config_loads_optional_narration_settings(monkeypatch, tmp_path) -> 
     assert config.ffmpeg_binary == "ffmpeg"
     assert config.veo_empty_result_retries == 3
     assert config.veo_retry_backoff_seconds == 7
+
+
+def test_app_config_loads_openrouter_settings_without_google_cloud(monkeypatch) -> None:
+    monkeypatch.delenv("GOOGLE_CLOUD_PROJECT", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("OPENROUTER_MODEL", "openrouter/model")
+    monkeypatch.setenv("OPENROUTER_APP_NAME", "video-creator")
+
+    config = AppConfig.from_env(require_google_cloud=False)
+
+    assert config.openrouter_api_key == "test-key"
+    assert config.openrouter_model == "openrouter/model"
+    assert config.openrouter_app_name == "video-creator"
